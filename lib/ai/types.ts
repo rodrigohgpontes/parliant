@@ -32,38 +32,28 @@ export const AI_PROVIDERS = {
 
 // Default model configurations
 export const DEFAULT_MODEL: AIModel = {
-    name: 'o3',
+    name: 'gpt-4.1-mini',
     provider: 'openai',
-    maxTokens: 8192,
+    maxTokens: 32768,
 };
 
 // Available models for each provider
 export const AVAILABLE_MODELS: Record<keyof typeof AI_PROVIDERS, AIModel[]> = {
     OPENAI: [
         {
-            name: 'o3',
+            name: 'gpt-4.1-mini',
             provider: 'openai',
-            maxTokens: 8192,
-        },
-        {
-            name: 'gpt-3.5-turbo',
-            provider: 'openai',
-            maxTokens: 4096,
-        },
-        {
-            name: 'gpt-4',
-            provider: 'openai',
-            maxTokens: 8192,
-        },
-        {
-            name: 'gpt-4-turbo-preview',
-            provider: 'openai',
-            maxTokens: 128000,
+            maxTokens: 32768,
         },
         {
             name: 'gpt-4.1-nano',
             provider: 'openai',
-            maxTokens: 8192,
+            maxTokens: 32768,
+        },
+        {
+            name: 'o4-mini',
+            provider: 'openai',
+            maxTokens: 100000,
         },
     ],
     ANTHROPIC: [

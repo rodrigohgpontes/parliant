@@ -67,7 +67,7 @@ export async function POST(request: Request) {
         // Transcribe using OpenAI Whisper
         const transcription = await openai.audio.transcriptions.create({
             file: tempFile,
-            model: "whisper-1",
+            model: "gpt-4o-mini-transcribe",
             language: "en", // Specify English language
             response_format: "text" // Request plain text response
         });

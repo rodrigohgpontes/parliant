@@ -13,11 +13,11 @@ export async function generateSummary(conversation: any[]): Promise<GenerateSumm
     try {
         const aiService = AIServiceFactory.create('OPENAI', {
             model: {
-                name: "o3",
+                name: "o4-mini",
                 provider: "openai",
                 maxTokens: 4096
             },
-            maxTokens: 300 // Limit token output
+            maxTokens: 4096
         });
         const messages = [
             {
@@ -34,7 +34,8 @@ export async function generateSummary(conversation: any[]): Promise<GenerateSumm
         return { success: true, summary: response.content };
     } catch (error: any) {
         console.error('Error generating summary:', error);
-        if (error.message.includes('API key')) {
+        const message = error?.message || String(error);
+        if (message.includes('API key')) {
             return {
                 success: false,
                 error: 'OpenAI API key is not configured. Please contact your administrator.'
@@ -42,7 +43,7 @@ export async function generateSummary(conversation: any[]): Promise<GenerateSumm
         }
         return {
             success: false,
-            error: 'Failed to generate summary. Please try again later.'
+            error: `Failed to generate summary: ${message}`
         };
     }
 }
@@ -51,11 +52,11 @@ export async function generateSurveySummary(objective: string, orientations?: st
     try {
         const aiService = AIServiceFactory.create('OPENAI', {
             model: {
-                name: "o3",
+                name: "o4-mini",
                 provider: "openai",
                 maxTokens: 4096
             },
-            maxTokens: 1000 // Limit token output for concise summary
+            maxTokens: 4096
         });
         const messages = [
             {

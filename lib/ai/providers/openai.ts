@@ -44,8 +44,9 @@ export class OpenAIService extends BaseAIService {
                 max_completion_tokens: config?.maxTokens || this.maxTokens,
             };
 
-            // Only add temperature for models that support it (o3 only supports default temperature of 1)
-            if (modelName !== 'o3') {
+            // Reasoning models (o-series) only support the default temperature
+            const isReasoningModel = modelName.startsWith('o');
+            if (!isReasoningModel) {
                 requestParams.temperature = config?.temperature || this.temperature;
             }
 

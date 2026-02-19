@@ -18,8 +18,8 @@ export async function analyzeResponse(responseId: number) {
     const content = response[0].data.content;
 
     const completion = await openai.chat.completions.create({
-        model: "o3",
-        max_completion_tokens: 1000,
+        model: "o4-mini",
+        max_completion_tokens: 4096,
         messages: [
             {
                 role: "system",
@@ -74,8 +74,8 @@ export async function getSurveyInsights(surveyId: number) {
     const content = responses.map((r) => r.data.content).join("\n\n");
 
     const completion = await openai.chat.completions.create({
-        model: "o3",
-        max_completion_tokens: 1000,
+        model: "o4-mini",
+        max_completion_tokens: 4096,
         messages: [
             {
                 role: "system",

@@ -14,7 +14,7 @@ export async function POST(request: Request) {
 
         const aiService = AIServiceFactory.create("OPENAI", {
             model: {
-                name: "o3",
+                name: "gpt-4.1-mini",
                 provider: "openai",
                 maxTokens: 2048,
             },

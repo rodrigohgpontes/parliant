@@ -31,8 +31,8 @@ export async function POST(
 
         // Ask AI to evaluate the conversation
         const completion = await openai.chat.completions.create({
-            model: "o3",
-            max_completion_tokens: 1000, // Limit token output for concise response
+            model: "o4-mini",
+            max_completion_tokens: 4096,
             messages: [
                 {
                     role: "system",
